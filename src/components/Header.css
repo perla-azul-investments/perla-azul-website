@@ -1,0 +1,36 @@
+/* Header container — controls distance from very top of page */
+.site-header {
+  background: transparent;
+  padding: 1.5rem 0;    /* ↑ increase to push nav + logo DOWN */
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 1000;
+}
+
+/* Remove Bootstrap extra spacing that pushes content downward */
+.site-header .container-fluid {
+  padding-top: 0 !important;
+  padding-bottom: 0 !important;
+}
+
+/* Force nav + logo to align toward the top */
+.site-header .d-flex {
+  align-items: flex-start !important;
+}
+
+/* Logo size */
+.logo-img {
+  width: 200px;   /* ← adjust this to change LOGO SIZE */
+  height: auto;
+}
+
+/* Navbar link styling + vertical position tweak */
+.nav-link {
+  color: #fff;
+  margin-left: 2rem;
+  font-weight: 500;
+  text-decoration: none;
+  padding-top: 0.3rem;   /* ← small vertical alignment for links */
+}

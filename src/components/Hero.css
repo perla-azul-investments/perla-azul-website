@@ -1,0 +1,117 @@
+/* ========== HERO SECTION ========== */
+.hero-section {
+  position: relative;
+  min-height: 100vh;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+  color: #000;
+  padding-top: 110px; /* account for header */
+}
+
+/* Overlay if needed */
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(255,241,225,0.66);
+  z-index: 1;
+}
+
+/* Ensure content sits above overlay */
+.hero-container,
+.hero-left, .hero-right {
+  position: relative;
+  z-index: 2;
+}
+
+/* ================= LEFT COLUMN ================= */
+.hero-left {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  /* ===== USE THESE VARIABLES TO NUDGE LEFT COLUMN ===== */
+  --left-offset-x: 0px; /* move entire left column left/right */
+  --left-offset-y: 0px; /* move entire left column up/down */
+  transform: translate(var(--left-offset-x), var(--left-offset-y));
+}
+
+.hero-left .hero-description {
+  font-size: 1.18rem;
+  line-height: 1.6;
+  max-width: 720px;
+  margin-bottom: 1.5rem;
+  /* Move description individually */
+  --desc-offset-x: 10px;
+  --desc-offset-y: 20px;
+  transform: translate(var(--desc-offset-x), var(--desc-offset-y));
+}
+
+.hero-left .hero-tagline {
+  font-size: 1.05rem;
+  color: rgba(0,0,0,0.7);
+  /* Move tagline individually */
+  --tagline-offset-x: 10px;
+  --tagline-offset-y: 25px;
+  transform: translate(var(--tagline-offset-x), var(--tagline-offset-y));
+}
+
+/* ================= RIGHT COLUMN ================= */
+.hero-right {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  /* Move right column as a whole */
+  --right-offset-x: 0px;
+  --right-offset-y: 0px;
+  transform: translate(var(--right-offset-x), var(--right-offset-y));
+}
+
+.hero-right .hero-title {
+  font-size: 2rem;
+  font-weight: 600;
+  max-width: 640px;
+  margin-bottom: 2rem;
+  /* Move headline individually */
+  --title-offset-x: 10px;
+  --title-offset-y: -20px;
+  transform: translate(var(--title-offset-x), var(--title-offset-y));
+}
+
+.cta-wrapper {
+  /* Move button individually */
+  --cta-offset-x: 10px;
+  --cta-offset-y: 30px;
+  transform: translate(var(--cta-offset-x), var(--cta-offset-y));
+}
+
+.cta-btn {
+  background-color: var(--brand-blue);
+  color: #fff;
+  border-radius: 18px;
+  padding: 14px 28px;
+  font-weight: 600;
+  text-decoration: none;
+  display: inline-block;
+  box-shadow: 0 6px 18px rgba(15,58,93,0.18);
+}
+
+.cta-btn:hover {
+  transform: translateY(-1px);
+  text-decoration: none;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 991.98px){
+  .hero-left, .hero-right { text-align: center; }
+  .hero-title { font-size: 1.6rem; }
+  .cta-btn { padding: 12px 20px; }
+}
+
+@media (max-width: 575.98px){
+  .hero-title { font-size: 1.4rem; }
+  .hero-left .hero-description { font-size: 0.95rem; }
+}

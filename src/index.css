@@ -1,0 +1,146 @@
+/* Fonts — add to index.html or import via @import if you prefer */
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap');
+
+:root{
+  --brand-blue: #0F3A5D;
+  --muted: rgba(0,0,0,0.6);
+}
+
+/* Global */
+body {
+  font-family: 'Montserrat', system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  margin: 0;
+  color: #0b1a22;
+}
+
+/* Header */
+.site-header {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 40; /* sits above hero */
+  padding-left: 2rem;
+  padding-right: 2rem;
+}
+.logo-img {
+  height: 72px;
+  width: auto;
+}
+
+/* Nav links */
+.nav-links .nav-link {
+  color: var(--brand-blue);
+  margin-left: 2.5rem;
+  text-decoration: none;
+  font-weight: 500;
+}
+.nav-links .nav-link:hover {
+  text-decoration: underline;
+}
+
+/* Hero */
+.hero-section{
+  position: relative;
+  background-size: cover;
+  background-position: center;
+  min-height: 84vh;
+  display: flex;
+  align-items: center;
+  padding-top: 110px; /* account for header overlapped area */
+  padding-bottom: 80px;
+  color: #000;
+}
+.hero-overlay{
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(255,241,225,0.66) 0%, rgba(255,241,225,0.66) 100%); /* same warm tint as design */
+  z-index: 1;
+  backdrop-filter: blur(0.2px);
+}
+
+/* Ensure content sits above overlay */
+.hero-section > .container-fluid,
+.hero-section .row,
+.hero-left, .hero-right {
+  position: relative;
+  z-index: 2;
+}
+
+/* Left column text */
+.lead-intro{
+  font-size: 1.18rem;
+  line-height: 1.6;
+  color: rgba(0,0,0,0.9);
+  max-width: 720px;
+  margin-top: 0;
+}
+
+/* Tagline under left text */
+.muted-tagline {
+  margin-top: 2.5rem;
+  font-size: 1.05rem;
+  color: rgba(0,0,0,0.7);
+}
+
+/* Right column headline */
+.hero-title{
+  font-size: 2rem;
+  font-weight: 600;
+  max-width: 640px;
+  margin-left: auto;
+  margin-right: 0;
+  color: rgba(0,0,0,0.9);
+}
+
+/* CTA */
+.cta-btn{
+  background-color: var(--brand-blue);
+  color: #fff;
+  border-radius: 18px;
+  padding: 14px 28px;
+  text-decoration: none;
+  display: inline-block;
+  font-weight: 600;
+  box-shadow: 0 6px 18px rgba(15,58,93,0.18);
+}
+.cta-btn:focus, .cta-btn:hover {
+  text-decoration: none;
+  transform: translateY(-1px);
+}
+
+/* Responsive adjustments */
+@media (max-width: 991.98px){ /* below lg */
+  .hero-section{
+    padding-top: 100px;
+    min-height: 70vh;
+  }
+  .logo-img {
+    height: 80px;
+  }
+  .nav-links { display:none; } /* collapse nav on mobile; add hamburger later if needed */
+  .hero-title {
+    font-size: 1.6rem;
+    text-align: left;
+    margin-top: 1rem;
+  }
+  .lead-intro {
+    font-size: 1rem;
+    padding-top: 0.25rem;
+  }
+  .hero-right { text-align: left; margin-top: 2rem; }
+}
+
+/* Small phones */
+@media (max-width: 575.98px){
+  .logo-img { height: 52px; }
+  .lead-intro { font-size: 0.95rem; }
+  .hero-title { font-size: 1.4rem; }
+  .cta-btn { padding: 12px 20px; }
+}
+
+/* Footer */
+footer {
+  color: rgba(0,0,0,0.6);
+  background: transparent;
+}
