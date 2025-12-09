@@ -1,36 +1,125 @@
-/* Header container — controls distance from very top of page */
+/* ================= HEADER ================= */
 .site-header {
-  background: transparent;
-  padding: 1.5rem 0;    /* ↑ increase to push nav + logo DOWN */
   position: absolute;
   top: 0;
-  left: 0;
   width: 100%;
-  z-index: 1000;
+  z-index: 1100;
+
+  opacity: 0;
+  transform: translateY(-20px);
+  transition: all 1s ease;
+}
+.site-header.fade-slide {
+  opacity: 1;
+  transform: translateY(0);
 }
 
-/* Remove Bootstrap extra spacing that pushes content downward */
-.site-header .container-fluid {
-  padding-top: 0 !important;
-  padding-bottom: 0 !important;
+.navbar {
+  background: transparent !important;
+  padding: 0.75rem 1.2rem;
 }
 
-/* Force nav + logo to align toward the top */
-.site-header .d-flex {
-  align-items: flex-start !important;
+.header-flex {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: nowrap;
 }
 
-/* Logo size */
+/* ===== LOGO ===== */
 .logo-img {
-  width: 200px;   /* ← adjust this to change LOGO SIZE */
-  height: auto;
+  height: 200px; /* tweak logo size here */
+  object-fit: contain;
+  margin-top: 0px;
+
 }
 
-/* Navbar link styling + vertical position tweak */
-.nav-link {
-  color: #fff;
-  margin-left: 2rem;
-  font-weight: 500;
+/* ===== DESKTOP NAV ===== */
+.desktop-nav {
+  display: flex;
+  flex-direction: row;
+  gap: 2rem;
+  list-style: none; 
+  margin-top: -100px;
+}
+.desktop-nav .nav-link {
+  color: #0F3A5D;
+  font-weight: 700;
   text-decoration: none;
-  padding-top: 0.3rem;   /* ← small vertical alignment for links */
+}
+.desktop-nav .nav-link:hover { opacity: 0.6; }
+
+/* ===== HAMBURGER ===== */
+.hamburger-wrap {
+  display: none; /* hidden on desktop */
+  position: absolute; /* position absolutely */
+  top: 60px; /* distance from top */
+  right: 20px; /* distance from right */
+  cursor: pointer;
+  padding: 6px;
+  border-radius: 8px;
+  z-index: 1200;
+}
+
+.hamburger {
+  width: 28px;  /* smaller width */
+  height: 3px;
+  background-color: #0F3A5D;
+  border-radius: 5px; /* rounded edges */
+  position: relative;
+  transition: all 0.3s ease;
+}
+.hamburger::before,
+.hamburger::after {
+  content: '';
+  position: absolute;
+  width: 28px;
+  height: 3px;
+  background-color: #0F3A5D;
+  border-radius: 5px;
+  transition: all 0.3s ease;
+}
+.hamburger::before { top: -8px; }
+.hamburger::after { top: 8px; }
+.hamburger.open {
+  background-color: transparent;
+}
+.hamburger.open::before { transform: rotate(45deg) translate(5px, 5px); }
+.hamburger.open::after { transform: rotate(-45deg) translate(5px, -5px); }
+
+/* ===== MOBILE NAV ===== */
+.mobile-nav {
+  display: flex;
+  flex-direction: column;
+  background-color: rgba(15, 58, 93, 0.9); /* tweak alpha 0.9 for faded effect */
+  border-radius: 8px;
+  padding: 0.8rem 1rem;
+  margin-top: 0; /* will slide from top of hamburger */
+  list-style: none; /* remove bullets */
+  width: 180px; /* menu width */
+  position: absolute;
+  right: 20px; /* align under hamburger */
+  top: 100px; /* starting point from top */
+  
+  opacity: 0;
+  transform: translateY(-20px);
+  transition: all 0.5s ease; /* smooth slide */
+  pointer-events: none; /* prevent clicks when hidden */
+}
+.mobile-nav.show {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+.mobile-nav .nav-link {
+  color: #fff;
+  margin: 0.4rem 0;
+  font-weight: 600;
+  font-size: 0.85rem;
+}
+
+/* ===== MEDIA QUERIES ===== */
+@media (max-width: 767px) {
+  .desktop-nav { display: none; }  
+  .hamburger-wrap { display: block; }
 }
