@@ -1,19 +1,26 @@
 /* ================= HEADER ================= */
 .site-header {
-  position: absolute;
+  position: fixed;
   top: 0;
   width: 100%;
   z-index: 1100;
 
   opacity: 0;
   transform: translateY(-20px);
-  transition: all 1s ease;
+  transition: top 0.3s ease, opacity 0.3s ease; /* faster for instant hide */
 }
+
+/* Fade in on page load */
 .site-header.fade-slide {
   opacity: 1;
   transform: translateY(0);
 }
 
+/* Show/hide header on scroll */
+.site-header.visible { top: 0; opacity: 1; }
+.site-header.hidden { top: -150px; opacity: 0; }
+
+/* ================= NAVBAR FLEX ================= */
 .navbar {
   background: transparent !important;
   padding: 0.75rem 1.2rem;
@@ -28,10 +35,8 @@
 
 /* ===== LOGO ===== */
 .logo-img {
-  height: 200px; /* tweak logo size here */
+  height: 180px;
   object-fit: contain;
-  margin-top: 0px;
-
 }
 
 /* ===== DESKTOP NAV ===== */
@@ -39,33 +44,33 @@
   display: flex;
   flex-direction: row;
   gap: 2rem;
-  list-style: none; 
-  margin-top: -100px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  align-items: center;
 }
 .desktop-nav .nav-link {
   color: #0F3A5D;
   font-weight: 700;
   text-decoration: none;
+  transition: opacity 0.3s ease;
 }
 .desktop-nav .nav-link:hover { opacity: 0.6; }
 
-/* ===== HAMBURGER ===== */
+/* ===== HAMBURGER ICON ===== */
 .hamburger-wrap {
-  display: none; /* hidden on desktop */
-  position: absolute; /* position absolutely */
-  top: 60px; /* distance from top */
-  right: 20px; /* distance from right */
+  display: none;
+  position: relative;
   cursor: pointer;
   padding: 6px;
   border-radius: 8px;
   z-index: 1200;
 }
-
 .hamburger {
-  width: 28px;  /* smaller width */
+  width: 28px;
   height: 3px;
   background-color: #0F3A5D;
-  border-radius: 5px; /* rounded edges */
+  border-radius: 5px;
   position: relative;
   transition: all 0.3s ease;
 }
@@ -81,32 +86,28 @@
 }
 .hamburger::before { top: -8px; }
 .hamburger::after { top: 8px; }
-.hamburger.open {
-  background-color: transparent;
-}
+.hamburger.open { background-color: transparent; }
 .hamburger.open::before { transform: rotate(45deg) translate(5px, 5px); }
 .hamburger.open::after { transform: rotate(-45deg) translate(5px, -5px); }
 
 /* ===== MOBILE NAV ===== */
 .mobile-nav {
-  display: flex;
+  display: none;
   flex-direction: column;
-  background-color: rgba(15, 58, 93, 0.9); /* tweak alpha 0.9 for faded effect */
+  background-color: rgba(15, 58, 93, 0.95);
   border-radius: 8px;
   padding: 0.8rem 1rem;
-  margin-top: 0; /* will slide from top of hamburger */
-  list-style: none; /* remove bullets */
-  width: 180px; /* menu width */
+  list-style: none;
   position: absolute;
-  right: 20px; /* align under hamburger */
-  top: 100px; /* starting point from top */
-  
+  right: 20px;
+  top: 100px;
   opacity: 0;
   transform: translateY(-20px);
-  transition: all 0.5s ease; /* smooth slide */
-  pointer-events: none; /* prevent clicks when hidden */
+  transition: all 0.3s ease;
+  pointer-events: none;
 }
 .mobile-nav.show {
+  display: flex;
   opacity: 1;
   transform: translateY(0);
   pointer-events: auto;
@@ -120,6 +121,6 @@
 
 /* ===== MEDIA QUERIES ===== */
 @media (max-width: 767px) {
-  .desktop-nav { display: none; }  
+  .desktop-nav { display: none; }
   .hamburger-wrap { display: block; }
 }

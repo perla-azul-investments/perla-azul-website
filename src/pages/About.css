@@ -1,0 +1,111 @@
+.about-page {
+  background-color: var(--light-bg);
+}
+
+/* ===== HERO SECTION ===== */
+.about-hero {
+  padding-top: 10rem;
+  padding-bottom: 4rem;
+}
+
+/* Hero container with bounce & hover */
+.about-hero-frame {
+  background-color: rgba(15, 58, 93, 0.78);
+  border-radius: 20px;
+  padding: 3rem 2rem;
+  max-width: 1000px;
+  width: 85%;
+  margin: 0 auto;
+  margin-top: 2rem;
+  text-align: center;
+  color: white;
+  transition: all 0.6s ease;
+}
+
+.flash-hover {
+  transition: all 0.6s ease;
+}
+
+.flash-hover:hover {
+  transform: translateY(-5px) scale(1.02);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+}
+
+/* Hero inner wrappers */
+.hero-title-wrapper { margin-bottom: 1rem; margin-top: -0.5rem; }
+.hero-subtitle-wrapper { margin-bottom: 1rem; margin-top: 0.5rem; }
+.hero-tagline-wrapper { margin-bottom: 2rem; margin-top: 1rem; }
+.about-hero-cta { margin-top: -2rem; }
+
+/* CTA Button */
+.about-hero-cta .cta-btn {
+  background-color: white;
+  color: #0F3A5D;
+  border-radius: 50px;
+  padding: 1rem 2.5rem;
+  font-weight: 600;
+  font-size: 1rem;
+  text-decoration: none;
+  transition: all 0.3s ease;
+}
+
+.about-hero-cta .cta-btn:hover {
+  background-color: #e8dcc8;
+  transform: translateY(-2px);
+}
+
+/* ===== ABOUT SECTIONS ===== */
+.about-section {
+  padding: 4rem 0;
+  background-color: white;
+}
+
+.about-section.bg-light {
+  background-color: #f8f8f8;
+}
+
+.about-img {
+  width: 100%;
+  height: 350px;
+  object-fit: cover;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+  transition: all 0.6s ease;
+}
+
+/* Section text */
+.about-text {
+  font-size: 1.05rem;
+  line-height: 1.8;
+  color: var(--dark-text);
+  margin-bottom: 1rem;
+}
+
+/* Section titles */
+.section-title {
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: #0F3A5D; /* Blue heading */
+  margin-bottom: 1rem;
+}
+
+/* ===== BOUNCE ANIMATION ===== */
+@keyframes bounceIn {
+  0% { transform: scale(0.3); opacity: 0; }
+  50% { transform: scale(1.05); opacity: 1; }
+  70% { transform: scale(0.9); }
+  100% { transform: scale(1); }
+}
+
+[data-aos="bounce-in"] {
+  animation: bounceIn 0.8s forwards;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 768px) {
+  .about-hero-frame { width: 95%; padding: 2.5rem 1.5rem; }
+  .about-hero-title { font-size: 1.8rem; }
+  .about-hero-subtitle { font-size: 1rem; }
+  .about-section { padding: 2rem 0; }
+  .about-img { height: 250px; }
+  .section-title { font-size: 1.5rem; }
+}

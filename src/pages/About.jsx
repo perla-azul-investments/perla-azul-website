@@ -1,44 +1,59 @@
-import React from "react";
+import React, { useEffect } from "react";
 import Header from "../components/Header";
-import Footer from "../components/Footer";
 import whoAreWeImg from "../assets/Who are we image.png";
 import ourVisionImg from "../assets/Our vision image.png";
 import ourMissionImg from "../assets/Our mission image.png";
+import "./About.css";
+import AOS from "aos";
+import "aos/dist/aos.css";
 
 export default function About() {
+  // ===== INITIALIZE AOS =====
+  useEffect(() => {
+    AOS.init({
+      duration: 1000,       // smooth animation duration
+      once: true,           // animate only once
+      easing: "ease-out-cubic"
+    });
+  }, []);
+
   return (
-    <div className="about-page">
-      {/* Header */}
+    <div className="about-page page-with-header">
+      {/* ===== HEADER ===== */}
       <Header />
 
-      {/* Hero / Banner Section */}
+      {/* ===== HERO SECTION ===== */}
       <section className="about-hero">
         <div className="container">
-          <div className="about-hero-content">
-            <h1 className="about-hero-title">About Perla Azul Investments ltd</h1>
-            <p className="about-hero-subtitle">Your Trusted partner in venture partnership and property brokerage</p>
-            <p className="about-hero-tagline">Building Partnerships, Creating Value</p>
-            <div className="about-hero-cta">
-              <a href="#contact" className="cta-btn">Partner With Us Today</a>
+          <div className="about-hero-frame flash-hover" data-aos="bounce-in">
+            <div className="hero-title-wrapper" data-aos="fade-down" data-aos-delay="0">
+              <h1 className="about-hero-title">About Perla Azul Investments Ltd</h1>
+            </div>
+            <div className="hero-subtitle-wrapper" data-aos="fade-up" data-aos-delay="200">
+              <p className="about-hero-subtitle">
+                Your trusted partner in venture partnerships and property brokerage
+              </p>
+            </div>
+            <div className="hero-tagline-wrapper" data-aos="fade-up" data-aos-delay="400">
+              <p className="about-hero-tagline">Building Partnerships, Creating Value</p>
+            </div>
+            <div className="about-hero-cta" data-aos="zoom-in" data-aos-delay="600">
+              <a href="/contact" className="cta-btn">Partner With Us Today</a>
             </div>
           </div>
         </div>
       </section>
 
-      {/* Who We Are Section - Inside Hero Background */}
-      <section className="about-hero" style={{ paddingTop: '2rem', paddingBottom: '4rem' }}>
+      {/* ===== WHO WE ARE ===== */}
+      <section className="about-section py-5" data-aos="fade-up" data-aos-offset="200">
         <div className="container">
           <div className="row align-items-center gap-4">
-            <div className="col-12 col-md-5">
-              <img 
-                src={whoAreWeImg} 
-                alt="Who We Are" 
-                className="about-img rounded"
-              />
+            <div className="col-12 col-md-5" data-aos="fade-right" data-aos-delay="100">
+              <img src={whoAreWeImg} alt="Who We Are" className="about-img rounded flash-hover"/>
             </div>
-            <div className="col-12 col-md">
-              <h2 className="section-title" style={{ color: 'white' }}>Who We Are</h2>
-              <p className="about-text" style={{ color: '#e0e0e0' }}>
+            <div className="col-12 col-md" data-aos="fade-left" data-aos-delay="200">
+              <h2 className="section-title">Who We Are</h2>
+              <p className="about-text">
                 Perla Azul Investments Ltd connects local and international investors to high-value venture opportunities, property deals, and strategic collaborations that deliver long-term, sustainable growth.
               </p>
             </div>
@@ -46,50 +61,39 @@ export default function About() {
         </div>
       </section>
 
-      {/* Our Vision Section */}
-      <section className="about-section our-vision py-5 bg-light">
+      {/* ===== OUR VISION ===== */}
+      <section className="about-section py-5 bg-light" data-aos="fade-up" data-aos-offset="200">
         <div className="container">
           <div className="row align-items-center gap-4">
-            <div className="col-12 col-md">
+            <div className="col-12 col-md" data-aos="fade-right" data-aos-delay="100">
               <h2 className="section-title">Our Vision</h2>
               <p className="about-text">
-                To be a leading investment and property brokerage firm in Africa, recognised for integrity, innovation and results
+                To be a leading investment and property brokerage firm in Africa, recognised for integrity, innovation, and results.
               </p>
             </div>
-            <div className="col-12 col-md-5">
-              <img 
-                src={ourVisionImg} 
-                alt="Our Vision" 
-                className="about-img rounded"
-              />
+            <div className="col-12 col-md-5" data-aos="fade-left" data-aos-delay="200">
+              <img src={ourVisionImg} alt="Our Vision" className="about-img rounded flash-hover"/>
             </div>
           </div>
         </div>
       </section>
 
-      {/* Our Mission Section */}
-      <section className="about-section our-mission py-5">
+      {/* ===== OUR MISSION ===== */}
+      <section className="about-section py-5" data-aos="fade-up" data-aos-offset="200">
         <div className="container">
           <div className="row align-items-center gap-4">
-            <div className="col-12 col-md-5">
-              <img 
-                src={ourMissionImg} 
-                alt="Our Mission" 
-                className="about-img rounded"
-              />
+            <div className="col-12 col-md-5" data-aos="fade-right" data-aos-delay="100">
+              <img src={ourMissionImg} alt="Our Mission" className="about-img rounded flash-hover"/>
             </div>
-            <div className="col-12 col-md">
+            <div className="col-12 col-md" data-aos="fade-left" data-aos-delay="200">
               <h2 className="section-title">Our Mission</h2>
               <p className="about-text">
-                To empower investors and businesses through strategic partnerships and property ventures that promote sustainable growth
+                To empower investors and businesses through strategic partnerships and property ventures that promote sustainable growth.
               </p>
             </div>
           </div>
         </div>
       </section>
-
-      {/* Footer */}
-      <Footer />
     </div>
   );
 }
