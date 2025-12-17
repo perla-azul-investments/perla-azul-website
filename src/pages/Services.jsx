@@ -1,45 +1,44 @@
 import React, { useEffect } from "react";
 import Header from "../components/Header";
-import ventureImg from "../assets/venture-partnership.png";
-import propertyImg from "../assets/property-brokerage.png";
-import mergerImg from "../assets/mergers-collaboration.png";
+import Button from "../components/Button"; // ✅ shared button
+import ventureImg from "../assets/images/venture-partnership.png";
+import propertyImg from "../assets/images/property-brokerage.png";
+import mergerImg from "../assets/images/mergers-collaboration.png";
 import "./Services.css";
 import AOS from "aos";
 import "aos/dist/aos.css";
 
 export default function Services() {
-  // ===== INITIALIZE AOS =====
   useEffect(() => {
     AOS.init({
-      duration: 1000,       // smooth animation duration
-      once: true,           // animate only once
-      easing: "ease-out-cubic"
+      duration: 1000,
+      once: true,
+      easing: "ease-out-cubic",
     });
   }, []);
 
-  // ===== SERVICES DATA =====
   const services = [
     {
       id: 1,
       title: "Venture Partnership",
       description:
         "We bring entrepreneurs and investors together, helping them find the right fit and grow great ideas into successful ventures.",
-      image: ventureImg
+      image: ventureImg,
     },
     {
       id: 2,
       title: "Property Brokerage",
       description:
         "Whether you're buying, selling, or investing, we help you find properties that align with your goals, from residential to commercial spaces.",
-      image: propertyImg
+      image: propertyImg,
     },
     {
       id: 3,
       title: "Mergers & Strategic Collaborations",
       description:
         "We guide organisations through mergers, acquisitions, and partnerships with clarity, trust, and a focus on long-term value.",
-      image: mergerImg
-    }
+      image: mergerImg,
+    },
   ];
 
   return (
@@ -51,7 +50,7 @@ export default function Services() {
       <section className="services-hero">
         <div className="container">
           <div className="services-hero-frame flash-hover" data-aos="bounce-in">
-            <div className="hero-title-wrapper" data-aos="fade-down" data-aos-delay="0">
+            <div className="hero-title-wrapper" data-aos="fade-down">
               <h1 className="about-hero-title">
                 Our Services at Perla Azul Investments Ltd
               </h1>
@@ -66,8 +65,12 @@ export default function Services() {
                 Building Partnerships, Creating Value
               </p>
             </div>
+
+            {/* ✅ Shared Button */}
             <div className="about-hero-cta" data-aos="zoom-in" data-aos-delay="600">
-              <a href="/contact" className="cta-btn">Partner With Us Today</a>
+              <Button href="/contact" variant="light" size="md">
+                Partner With Us Today
+              </Button>
             </div>
           </div>
         </div>
@@ -82,7 +85,8 @@ export default function Services() {
           <div className="container">
             <div className="row align-items-center gap-4">
               {/* IMAGE */}
-              <div className={`col-12 col-md-5 ${index % 2 !== 0 ? "order-md-2" : ""}`}
+              <div
+                className={`col-12 col-md-5 ${index % 2 !== 0 ? "order-md-2" : ""}`}
                 data-aos="fade-right"
                 data-aos-offset="200"
                 data-aos-delay={index * 200}
@@ -95,7 +99,8 @@ export default function Services() {
               </div>
 
               {/* TEXT */}
-              <div className="col-12 col-md"
+              <div
+                className="col-12 col-md"
                 data-aos="fade-left"
                 data-aos-offset="200"
                 data-aos-delay={index * 300}

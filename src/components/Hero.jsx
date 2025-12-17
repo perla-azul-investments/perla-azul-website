@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import skylineImg from "../assets/Nairobi skyline image.png";
+import skylineImg from "../assets/images/Nairobi skyline image.png";
 import "./Hero.css";
 
 export default function Hero() {

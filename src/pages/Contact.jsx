@@ -1,131 +1,127 @@
 import React from "react";
 import Header from "../components/Header";
-import Footer from "../components/Footer";
+import "./Contact.css";
+
+// ===== ICON IMPORTS =====
+import clockIcon from "../assets/icons/Clock--Streamline-Lucide 1.png";
+import globeIcon from "../assets/icons/Mail image.png";
+import locationIcon from "../assets/icons/location-dot-solid-full 1.png";
+import mailIcon from "../assets/icons/Mail image.png";
+import phoneIcon from "../assets/icons/phone-solid-full 1.png";
 
 export default function Contact() {
-  const [formData, setFormData] = React.useState({
-    name: "",
-    email: "",
-    message: ""
-  });
-
-  const handleChange = (e) => {
-    const { name, value } = e.target;
-    setFormData(prev => ({
-      ...prev,
-      [name]: value
-    }));
-  };
-
-  const handleSubmit = (e) => {
-    e.preventDefault();
-    console.log("Form submitted:", formData);
-    // Handle form submission here
-    alert("Thank you for your message! We will get back to you soon.");
-    setFormData({ name: "", email: "", message: "" });
-  };
-
   return (
-    <div className="contact-page">
-      {/* Header */}
+    <>
+      {/* ===== SITE HEADER ===== */}
       <Header />
 
-      {/* Hero Section */}
-      <section className="contact-hero">
-        <div className="container">
-          <h1 className="contact-title">Contact Us</h1>
-          <p className="contact-subtitle">We'd love to hear from you. Get in touch with us today.</p>
+      {/* ================= HERO SECTION ================= */}
+      <section className="contact-hero container">
+        <h1 className="contact-title">We're Here To Help</h1>
+        <p className="contact-subtext">
+          Our customer support team is available to answer all your questions:
+        </p>
+
+        {/* ===== CALL TO ACTION BUTTONS ===== */}
+        <div className="contact-cta">
+          <button className="cta-btn">
+            <img src={phoneIcon} alt="Call" className="icon-btn" />
+            Call Us
+          </button>
+
+          <button className="cta-btn outline">
+            <img src={globeIcon} alt="Message" className="icon-btn" />
+            Send Message
+          </button>
         </div>
       </section>
 
-      {/* Contact Content */}
-      <section className="contact-content py-5">
-        <div className="container">
-          <div className="row gap-4">
-            {/* Contact Form */}
-            <div className="col-12 col-lg-6">
-              <div className="contact-card">
-                <h2 className="section-title mb-4">Send us a Message</h2>
-                <form onSubmit={handleSubmit}>
-                  <div className="mb-3">
-                    <label htmlFor="name" className="form-label">Full Name</label>
-                    <input
-                      type="text"
-                      className="form-control"
-                      id="name"
-                      name="name"
-                      value={formData.name}
-                      onChange={handleChange}
-                      required
-                    />
-                  </div>
-                  <div className="mb-3">
-                    <label htmlFor="email" className="form-label">Email Address</label>
-                    <input
-                      type="email"
-                      className="form-control"
-                      id="email"
-                      name="email"
-                      value={formData.email}
-                      onChange={handleChange}
-                      required
-                    />
-                  </div>
-                  <div className="mb-3">
-                    <label htmlFor="message" className="form-label">Message</label>
-                    <textarea
-                      className="form-control"
-                      id="message"
-                      name="message"
-                      rows="5"
-                      value={formData.message}
-                      onChange={handleChange}
-                      required
-                    ></textarea>
-                  </div>
-                  <button type="submit" className="cta-btn">Send Message</button>
-                </form>
-              </div>
+      {/* ================= SECTION TITLE ================= */}
+      <section className="get-in-touch">
+        <h2>Get In Touch</h2>
+      </section>
+
+      {/* ================= MAIN CONTENT ================= */}
+      <section className="contact-content container">
+        {/* ========== CONTACT INFO CARD ========== */}
+        <div className="contact-card">
+          {/* Address */}
+          <div className="info-item">
+            <img src={locationIcon} alt="Location" className="info-icon" />
+            <div className="info-text">
+              <h4>Address</h4>
+              <p>Nairobi, Kenya</p>
             </div>
+          </div>
 
-            {/* Contact Info */}
-            <div className="col-12 col-lg-6">
-              <div className="contact-card">
-                <h2 className="section-title mb-4">Contact Information</h2>
+          {/* Phone */}
+          <div className="info-item">
+            <img src={phoneIcon} alt="Phone" className="info-icon" />
+            <div className="info-text">
+              <h4>Phone</h4>
+              <p>+254 721 768 922</p>
+            </div>
+          </div>
 
-                <div className="contact-info-item mb-4">
-                  <h4 className="contact-info-title">Email</h4>
-                  <p><a href="mailto:info@perlaazul.com">info@perlaazul.com</a></p>
-                </div>
+          {/* Email */}
+          <div className="info-item">
+            <img src={mailIcon} alt="Email" className="info-icon" />
+            <div className="info-text">
+              <h4>Email</h4>
+              <a href="mailto:info@perlaazulinvestments.com">
+                info@perlaazulinvestments.com
+              </a>
+              <a href="mailto:admin@perlaazulinvestments.com">
+                admin@perlaazulinvestments.com
+              </a>
+            </div>
+          </div>
 
-                <div className="contact-info-item mb-4">
-                  <h4 className="contact-info-title">Phone</h4>
-                  <p><a href="tel:+254727768922">+254727768922</a></p>
-                </div>
-
-                <div className="contact-info-item mb-4">
-                  <h4 className="contact-info-title">Website</h4>
-                  <p><a href="https://www.perlaazul.com" target="_blank" rel="noopener noreferrer">www.perlaazul.com</a></p>
-                </div>
-
-                <div className="contact-info-item mb-4">
-                  <h4 className="contact-info-title">Location</h4>
-                  <p>Nairobi, Kenya</p>
-                </div>
-
-                <div className="contact-info-item">
-                  <h4 className="contact-info-title">Hours</h4>
-                  <p>Monday - Friday: 9:00 AM - 5:00 PM</p>
-                  <p>Saturday: 9:00 AM - 1:00 PM</p>
-                </div>
-              </div>
+          {/* Working Hours */}
+          <div className="info-item">
+            <img src={clockIcon} alt="Working Hours" className="info-icon" />
+            <div className="info-text">
+              <h4>Working Hours</h4>
+              <p>
+                Mon – Fri: 8:00AM – 5:00PM <br />
+                Saturday: 9:00AM – 1:00PM <br />
+                Holidays: Closed
+              </p>
             </div>
           </div>
         </div>
-      </section>
 
-      {/* Footer */}
-      <Footer />
-    </div>
+        {/* ========== CONTACT FORM CARD ========== */}
+        <div className="contact-card">
+          <h3>Send Us a Message</h3>
+
+          <form className="contact-form">
+            <label>
+              First Name
+              <input type="text" placeholder="Enter your first name" />
+            </label>
+
+            <label>
+              Last Name
+              <input type="text" placeholder="Enter your last name" />
+            </label>
+
+            <label>
+              Email
+              <input type="email" placeholder="Enter your email" />
+            </label>
+
+            <label>
+              Message
+              <textarea placeholder="Type your message" />
+            </label>
+
+            <button type="submit" className="send-btn">
+              Send Message
+            </button>
+          </form>
+        </div>
+      </section>
+    </>
   );
 }

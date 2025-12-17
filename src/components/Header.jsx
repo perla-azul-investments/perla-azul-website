@@ -1,26 +1,27 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import { Link, useLocation } from "react-router-dom";
-import logo from "../assets/Logo image.png";
+import logo from "../assets/images/Logo image.png";
 import "./Header.css";
 
 export default function Header() {
   /* ==============================
      STATE
   ============================== */
-  const [menuOpen, setMenuOpen] = useState(false);     // Mobile menu toggle
-  const [showHeader, setShowHeader] = useState(true);  // Header visibility
-  const [lastScroll, setLastScroll] = useState(0);     // Track last scroll position
-  const [fadeIn, setFadeIn] = useState(false);         // Initial load animation
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [showHeader, setShowHeader] = useState(true);
+  const [lastScroll, setLastScroll] = useState(0);
+  const [fadeIn, setFadeIn] = useState(false);
 
   const location = useLocation();
 
+  /* Refs for underline positioning */
+  const navRef = useRef(null);
+  const underlineRef = useRef(null);
+
   /* ==============================
-     PAGE DETECTION
-     - We hide the nav link for the current page
+     ACTIVE LINK CHECK
   ============================== */
-  const isAboutPage = location.pathname === "/about";
-  const isServicesPage = location.pathname === "/services";
-  const isPartnersPage = location.pathname === "/partners"; // <- hide this link on Partners page if needed
+  const isActive = (path) => location.pathname === path;
 
   /* ==============================
      INITIAL FADE / SLIDE IN
@@ -32,27 +33,34 @@ export default function Header() {
 
   /* ==============================
      SCROLL BEHAVIOUR
-     - Scroll down → hide immediately
-     - Scroll up → show smoothly
+     Scroll down → hide
+     Scroll up → show
   ============================== */
   useEffect(() => {
     const handleScroll = () => {
       const currentScroll = window.scrollY;
-
-      if (currentScroll > lastScroll) {
-        // User scrolling DOWN → hide header instantly
-        setShowHeader(false);
-      } else {
-        // User scrolling UP → show header
-        setShowHeader(true);
-      }
-
+      setShowHeader(currentScroll <= lastScroll);
       setLastScroll(currentScroll);
     };
 
     window.addEventListener("scroll", handleScroll);
     return () => window.removeEventListener("scroll", handleScroll);
   }, [lastScroll]);
+
+  /* ==============================
+     MOVE SHARED UNDERLINE
+     Runs on route change
+  ============================== */
+  useEffect(() => {
+    const activeLink = navRef.current?.querySelector(".nav-link.active");
+    if (!activeLink || !underlineRef.current) return;
+
+    const linkRect = activeLink.getBoundingClientRect();
+    const navRect = navRef.current.getBoundingClientRect();
+
+    underlineRef.current.style.width = `${linkRect.width}px`;
+    underlineRef.current.style.transform = `translateX(${linkRect.left - navRect.left}px)`;
+  }, [location.pathname]);
 
   /* ==============================
      RENDER
@@ -66,104 +74,62 @@ export default function Header() {
       <nav className="navbar container-fluid">
         <div className="header-flex w-100">
 
-          {/* ===== LOGO (ALWAYS GOES HOME) ===== */}
+          {/* ===== LOGO ===== */}
           <Link to="/" className="logo-wrap">
-            <img
-              src={logo}
-              alt="Perla Azul Logo"
-              className="logo-img"
-            />
+            <img src={logo} alt="Perla Azul Logo" className="logo-img" />
           </Link>
 
-          {/* ===== DESKTOP NAVIGATION ===== */}
-          <ul className="desktop-nav">
-            {!isAboutPage && (
-              <li>
-                <Link to="/about" className="nav-link">
-                  About Us
-                </Link>
-              </li>
-            )}
-
-            {!isServicesPage && (   // <- Hide Services link on Services page
-              <li>
-                <Link to="/services" className="nav-link">
-                  Our Services
-                </Link>
-              </li>
-            )}
-
-            {!isPartnersPage && (   // <- Hide Partnerships link on Partners page
-              <li>
-                <Link to="/partners" className="nav-link">
-                  Partnerships & Networks
-                </Link>
-              </li>
-            )}
+          {/* ===== DESKTOP NAV ===== */}
+          <ul className="desktop-nav" ref={navRef}>
+            <li>
+              <Link to="/about" className={`nav-link ${isActive("/about") ? "active" : ""}`}>
+                About Us
+              </Link>
+            </li>
 
             <li>
-              <Link to="/contact" className="nav-link">
+              <Link to="/services" className={`nav-link ${isActive("/services") ? "active" : ""}`}>
+                Our Services
+              </Link>
+            </li>
+
+            <li>
+              <Link to="/partners" className={`nav-link ${isActive("/partners") ? "active" : ""}`}>
+                Partnerships & Networks
+              </Link>
+            </li>
+
+            <li>
+              <Link to="/contact" className={`nav-link ${isActive("/contact") ? "active" : ""}`}>
                 Contact Us
               </Link>
             </li>
+
+            {/* Shared animated underline */}
+            <span className="nav-underline" ref={underlineRef} />
           </ul>
 
-          {/* ===== HAMBURGER (MOBILE) ===== */}
-          <div
-            className="hamburger-wrap"
-            onClick={() => setMenuOpen(!menuOpen)}
-          >
+          {/* ===== HAMBURGER ===== */}
+          <div className="hamburger-wrap" onClick={() => setMenuOpen(!menuOpen)}>
             <div className={`hamburger ${menuOpen ? "open" : ""}`} />
           </div>
         </div>
 
-        {/* ===== MOBILE NAVIGATION ===== */}
+        {/* ===== MOBILE NAV ===== */}
         <ul className={`mobile-nav ${menuOpen ? "show" : ""}`}>
-          {!isAboutPage && (
-            <li>
+          {["about", "services", "partners", "contact"].map((page) => (
+            <li key={page}>
               <Link
-                to="/about"
-                className="nav-link"
+                to={`/${page}`}
+                className={`nav-link ${isActive(`/${page}`) ? "active" : ""}`}
                 onClick={() => setMenuOpen(false)}
               >
-                About Us
+                {page === "partners"
+                  ? "Partnerships & Networks"
+                  : page.charAt(0).toUpperCase() + page.slice(1)}
               </Link>
             </li>
-          )}
-
-          {!isServicesPage && (  // <- Hide Services link on Services page
-            <li>
-              <Link
-                to="/services"
-                className="nav-link"
-                onClick={() => setMenuOpen(false)}
-              >
-                Our Services
-              </Link>
-            </li>
-          )}
-
-          {!isPartnersPage && (  // <- Hide Partnerships link on Partners page
-            <li>
-              <Link
-                to="/partners"
-                className="nav-link"
-                onClick={() => setMenuOpen(false)}
-              >
-                Partnerships & Networks
-              </Link>
-            </li>
-          )}
-
-          <li>
-            <Link
-              to="/contact"
-              className="nav-link"
-              onClick={() => setMenuOpen(false)}
-            >
-              Contact Us
-            </Link>
-          </li>
+          ))}
         </ul>
       </nav>
     </header>

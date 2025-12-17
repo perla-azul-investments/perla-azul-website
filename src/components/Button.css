@@ -1,0 +1,67 @@
+/* ================= BASE BUTTON ================= */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: fit-content;
+  padding: 0.9rem 2.2rem;
+  border-radius: 50px;
+  font-weight: 600;
+  font-size: 1rem;
+  cursor: pointer;
+  text-decoration: none;
+  transition: all 0.3s ease;
+  border: none;
+  margin-top: 15px;
+}
+
+/* ================= SIZES ================= */
+.btn-sm {
+  padding: 0.6rem 1.6rem;
+  font-size: 0.9rem;
+}
+
+.btn-md {
+  padding: 0.9rem 2.2rem;
+}
+
+.btn-lg {
+  padding: 1.1rem 2.8rem;
+  font-size: 1.05rem;
+}
+
+/* ================= VARIANTS ================= */
+
+/* Default (used everywhere) */
+.btn-primary {
+  background-color: #0f3a5d;
+  color: #fff;
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  opacity: 0.9;
+}
+
+/* Light button (About hero style) */
+.btn-light {
+  background-color: #ffffff;
+  color: #0f3a5d;
+}
+
+.btn-light:hover {
+  background-color: #e8dcc8;
+  transform: translateY(-2px);
+}
+
+/* Outline button */
+.btn-outline {
+  background: transparent;
+  color: #0f3a5d;
+  border: 2px solid #0f3a5d;
+}
+
+.btn-outline:hover {
+  background-color: #0f3a5d;
+  color: #fff;
+}
